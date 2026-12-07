@@ -1,0 +1,26 @@
+name: Sanoid package
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Audit archives and installer
+        run: python3 scripts/validate-packages.py
+      - name: Rebuild and compare published artifacts
+        run: |
+          out="$(mktemp -d)"
+          scripts/build-package.sh "$out"
+          cmp "$out/sanoid-2.3.0-x86_64-2.tgz" packages/sanoid-2.3.0-x86_64-2.tgz
+          cmp "$out/sanoid-2.3.0-x86_64-2.tgz.md5" packages/sanoid-2.3.0-x86_64-2.tgz.md5
+      - name: Exercise the installer in an isolated filesystem
+        run: sudo python3 scripts/test-installer.py
