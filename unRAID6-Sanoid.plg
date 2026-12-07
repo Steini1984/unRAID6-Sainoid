@@ -230,7 +230,7 @@ echo "Sanoid installed. Schedule /usr/local/sbin/sanoid --cron separately."
 
 <FILE Name="&emhttp;/README.md">
 <INLINE>
-Sanoid for unRAID 6/7
+Sanoid for Unraid
 
 Sanoid is a policy-driven snapshot management tool for ZFS filesystems.
 
